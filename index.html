@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0f1a1d">
+<title>ظل المد · Shadow of the Tide</title>
+<meta name="description" content="ظل المد: لعبة مغامرة في مدينة صور العمانية. Shadow of the Tide: an adventure in Sur, Oman.">
+<meta property="og:title" content="ظل المد · Shadow of the Tide">
+<meta property="og:image" content="cover.jpg">
+<meta name="claude:search" content="A third-person action adventure game set in Sur, Oman, playable in the browser on a computer or phone. Explore a harbour town, swim, climb, fight sea creatures and solve the mystery of the missing tide. Arabic and English. 3D open world, sunrise harbour look.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Reem;src:url(ReemKufi.ttf)}@font-face{font-family:Taj;src:url(Tajawal-Bold.ttf)}
+html,body{margin:0;height:100%;background:#0f1a1d;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{display:block;position:fixed;inset:0;outline:none}
+#load,#turn{position:fixed;inset:0;color:#efe4cb;font:16px/1.6 Taj,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;transition:opacity .7s}
+#load{background:#0f1a1d center/cover no-repeat url(cover.jpg);justify-content:flex-end}
+#load::before{content:"";position:absolute;inset:0;background:linear-gradient(#0f1a1d33,#0f1a1d22 45%,#0f1a1df2 92%)}
+#box{position:relative;width:min(560px,80vw);padding-bottom:max(6vh,env(safe-area-inset-bottom));text-align:center}
+h1{font:400 clamp(44px,9vmin,84px)/1.15 Reem,Taj,sans-serif;color:#d9b26e;margin:0}
+#en{letter-spacing:.14em;color:#8fd8d2;font-size:14px}
+#track{height:4px;background:#efe4cb26;margin:18px 0 10px;overflow:hidden}#bar{height:100%;width:0;background:#28b7ae;transition:width .25s}
+#msg{min-height:26px;font-size:15px}
+#go{display:none;margin:14px auto 4px;font:22px Taj,sans-serif;color:#0f1a1d;background:#d9b26e;border:0;border-radius:4px;padding:12px 44px;cursor:pointer}
+#cr{font-size:10.5px;line-height:1.4;opacity:.6;margin-top:8px}
+#go:focus-visible{outline:3px solid #28b7ae;outline-offset:3px}
+#turn{display:none;background:#0f1a1d;justify-content:center;gap:18px;text-align:center;z-index:5;padding:24px}
+#turn svg{width:92px;animation:t 2.4s ease-in-out infinite}@keyframes t{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#turn svg{animation:none;transform:rotate(-90deg)}}
+</style>
+
+
+
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="load"><div id="box"><h1>ظل المد</h1><div id="en" dir="ltr">SHADOW OF THE TIDE</div><div id="track"><div id="bar"></div></div><div id="msg"></div><button id="go"></button><div id="cr" dir="ltr">Map data © OpenStreetMap contributors (ODbL) · Elevation: SRTM / Tilezen · Imagery reference: Esri · Made with Godot, Terrain3D · Models: Poly Haven, MakeHuman, Quaternius (CC0)</div></div></div>
+<div id="turn"><svg viewBox="0 0 64 64" fill="none" stroke="#d9b26e" stroke-width="3"><rect x="18" y="6" width="28" height="52" rx="4"/><path d="M29 51h6"/></svg><div id="turnt"></div></div>
+<script>
+{ // Large files are stored in parts (or compressed): the engine asks for the original name and gets the joined stream.
+const F=window.fetch.bind(window),parts=['game0.bin?v=9b792cc1', 'game1.bin?v=9b792cc1', 'game2.bin?v=9b792cc1', 'game3.bin?v=9b792cc1', 'game4.bin?v=9b792cc1', 'game5.bin?v=9b792cc1'],size=159981264;
+const get=async u=>{for(let i=0;;i++){try{const r=await F(u);if(r.ok)return r;throw Error(u+' '+r.status)}catch(e){if(i>2)throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}}};
+window.fetch=(q,o)=>{const u=String(q&&q.url||q),n=u.split('?')[0].split('/').pop();
+  if(n==='index.side.wasm')return get('side.bin?v=9b792cc1').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}));
+  if(n==='index.pck'){let k=0,rd=null;const next=async()=>{if(!rd&&k<parts.length)rd=(await get(parts[k++])).body.getReader();return rd};
+    return Promise.resolve(new Response(new ReadableStream({async pull(c){for(;;){const r=await next();if(!r)return c.close();const x=await r.read();if(!x.done)return c.enqueue(x.value);rd=null}}}),{headers:{'Content-Type':'application/octet-stream','Content-Length':String(size)}}))}
+  return F(q,o)};
+}
+</script>
+<script src="index.js?v=9b792cc1"></script>
+<script>
+const CONFIG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":159981264,"index.wasm":1350802},"focusCanvas":true,"gdextensionLibs":["libterrain.web.release.wasm32.nothreads.wasm"],"godotPoolSize":4},$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+let saved='';try{saved=localStorage.sotLang||''}catch(e){}
+const ar=(q.get('lang')||saved||(navigator.language||'ar').slice(0,2))!=='en',T=(a,e)=>ar?a:e;
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+const phone=q.get('phone')==='1'||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-hover:hover)').matches;
+const say=t=>{$('msg').textContent=t};
+const fail=t=>{$('load').style.display='flex';$('load').style.opacity=1;$('track').style.display='none';$('go').style.display='none';say(t)};
+$('turnt').textContent=T('لفّ الهاتف بالعرض عشان تلعب','Turn your phone sideways to play');
+// Game code reads these
+window.sotPhone=phone;
+// Skip light types the game does not use: Windows browsers spend seconds compiling each unused variant.
+(()=>{const P=WebGL2RenderingContext.prototype,o=P.shaderSource;P.shaderSource=function(s,t){
+  if(t.includes('DISABLE_LIGHT_AREA')&&!t.includes('#define DISABLE_LIGHT_SPOT'))t=t.replace('\n','\n#define DISABLE_LIGHT_SPOT\n#define DISABLE_LIGHT_AREA\n#define DISABLE_LIGHTMAP\n');
+  return o.call(this,s,t)}})();
+// The engine asks the GPU "is scissoring on?" once a frame, which stalls everything until the GPU catches up. Answer from memory.
+(()=>{const P=WebGL2RenderingContext.prototype,S=0x0C11,en=P.enable,di=P.disable,gp=P.getParameter,is=P.isEnabled;
+  P.enable=function(c){if(c===S)this._sc=true;return en.call(this,c)};P.disable=function(c){if(c===S)this._sc=false;return di.call(this,c)};
+  P.getParameter=function(n){return n===S?!!this._sc:gp.call(this,n)};P.isEnabled=function(c){return c===S?!!this._sc:is.call(this,c)}})();
+// First run: a browser needs up to half a minute to build ~200 GPU programs one by one, freezing the page. shaders.bin lists them
+// (tools/v3/web_shaders.py), so they are built in parallel in the game's own context while the game downloads, and handed over when the
+// engine links the same sources. Anything not in the list is built the normal way.
+const REC=q.get('record')==='1',G2=WebGL2RenderingContext.prototype,GL={};
+for(const k of ['shaderSource','compileShader','getShaderParameter','getShaderInfoLog','attachShader','detachShader','deleteShader','linkProgram','getProgramParameter','getProgramInfoLog','useProgram','getUniformLocation','getUniformBlockIndex','uniformBlockBinding','getAttribLocation','bindAttribLocation','transformFeedbackVaryings','deleteProgram','validateProgram','getActiveUniform','getActiveAttrib','getActiveUniformBlockName','getActiveUniformBlockParameter','getActiveUniforms','getUniformIndices','getProgramBinary'])if(G2[k])GL[k]=G2[k];
+let warm=Promise.resolve();
+const CTX={alpha:false,depth:true,stencil:false,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false};
+if(REC){window.sotPrograms=[];const oc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='webgl2'&&this.id==='canvas')window.sotCtx=JSON.stringify(o);return oc.call(this,t,o)};
+  G2.shaderSource=function(s,t){s._t=t;return GL.shaderSource.call(this,s,t)};G2.attachShader=function(p,s){(p._s||(p._s=[])).push(s._t);return GL.attachShader.call(this,p,s)};
+  G2.bindAttribLocation=function(p,i,n){(p._a||(p._a=[])).push([i,n]);return GL.bindAttribLocation.call(this,p,i,n)};
+  G2.transformFeedbackVaryings=function(p,v,m){p._t=[[...v],m];return GL.transformFeedbackVaryings.call(this,p,v,m)};
+  G2.linkProgram=function(p){sotPrograms.push({s:[...p._s],a:p._a||[],t:p._t||null});return GL.linkProgram.call(this,p)}
+}else if(q.get('warm')!=='0'){
+  const ids=new Map(),stock=new Map(),real=(gl,s)=>{if(s._lazy){s._lazy=false;GL.shaderSource.call(gl,s,s._t);GL.compileShader.call(gl,s)}};window.sotHits=[0,0];
+  const key=(a,t)=>a.join('_')+(t?'|'+t[1]+t[0].join():'');
+  G2.shaderSource=function(s,t){const i=ids.get(t);s._t=t;s._id=i;s._lazy=i!==undefined;if(!s._lazy)return GL.shaderSource.call(this,s,t)};
+  G2.compileShader=function(s){if(!s._lazy)return GL.compileShader.call(this,s)};
+  G2.getShaderParameter=function(s,n){return s._lazy&&n===0x8B81?true:GL.getShaderParameter.call(this,s,n)};
+  G2.getShaderInfoLog=function(s){return s._lazy?'':GL.getShaderInfoLog.call(this,s)};
+  G2.attachShader=function(p,s){(p._s||(p._s=[])).push(s)};
+  G2.detachShader=function(p,s){if(!p._w&&p._l)return GL.detachShader.call(this,p,s)};
+  G2.deleteShader=function(s){if(s&&s._lazy)s._gone=true;else return GL.deleteShader.call(this,s)};
+  G2.transformFeedbackVaryings=function(p,v,m){p._t=[[...v],m];return GL.transformFeedbackVaryings.call(this,p,v,m)};
+  G2.linkProgram=function(p){const sh=p._s||[];if(!p._l&&sh.every(s=>s._lazy)){const l=stock.get(key(sh.map(s=>s._id),p._t));if(l&&l.length){p._w=l.pop();sotHits[0]++;return}}
+    sotHits[1]++;p._l=true;for(const s of sh){real(this,s);GL.attachShader.call(this,p,s)}return GL.linkProgram.call(this,p)};
+  for(const k of ['getProgramParameter','getProgramInfoLog','useProgram','getUniformLocation','getUniformBlockIndex','uniformBlockBinding','getAttribLocation','deleteProgram','validateProgram','getActiveUniform','getActiveAttrib','getActiveUniformBlockName','getActiveUniformBlockParameter','getActiveUniforms','getUniformIndices'])
+    if(GL[k]){const o=GL[k];G2[k]=function(p,a,b){p=p&&p._w||p;return arguments.length===1?o.call(this,p):arguments.length===2?o.call(this,p,a):o.call(this,p,a,b)}}
+  warm=(async()=>{const r=await fetch(phone?'shaders_phone.bin?v=9b792cc1':'shaders.bin?v=9b792cc1');if(!r.ok||typeof DecompressionStream==='undefined')return;
+    const d=await new Response(r.headers.get('content-encoding')==='gzip'?r.body:r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    const gl=$('canvas').getContext('webgl2',CTX);if(!gl)return;for(const x of gl.getSupportedExtensions())gl.getExtension(x);
+    const ext=gl.getExtension('KHR_parallel_shader_compile');if(!ext)return;
+    const text=d.sources.map(t=>t.map(i=>d.lines[i]).join('\n')),ps=[],made=[],P=/\bgl_Position\s*=/,vert=(s,t)=>P.test(text[t])||!s.some(x=>P.test(text[x]))&&t===s[1];      // (skinning and particle programs write no position: the engine attaches their vertex part second)
+    for(const e of d.programs){const p=gl.createProgram();e.s.forEach(t=>{if(!made[t]){const s=made[t]=gl.createShader(vert(e.s,t)?gl.VERTEX_SHADER:gl.FRAGMENT_SHADER);GL.shaderSource.call(gl,s,text[t]);GL.compileShader.call(gl,s)}GL.attachShader.call(gl,p,made[t])});
+      for(const[i,n]of e.a)GL.bindAttribLocation.call(gl,p,i,n);if(e.t)GL.transformFeedbackVaryings.call(gl,p,e.t[0],e.t[1]);GL.linkProgram.call(gl,p);ps.push([p,e]);if(ps.length%6===0)await new Promise(r=>setTimeout(r))}
+    const t0=performance.now();let left=ps;while(left.length&&performance.now()-t0<60000){left=left.filter(x=>!GL.getProgramParameter.call(gl,x[0],ext.COMPLETION_STATUS_KHR));window.sotWarm=1-left.length/ps.length;if(left.length)await new Promise(r=>setTimeout(r,100))}
+    const late=new Set(left);for(const x of ps){if(late.has(x)||!GL.getProgramParameter.call(gl,x[0],gl.LINK_STATUS))continue;const k=key(x[1].s,x[1].t);stock.has(k)?stock.get(k).push(x[0]):stock.set(k,[x[0]])}
+    text.forEach((t,i)=>ids.set(t,i));made.forEach(s=>s&&GL.deleteShader.call(gl,s));window.sotWarmMs=Math.round(performance.now())})().catch(e=>console.warn('warm-up skipped',e));
+}
+// A 3x phone screen is drawn at 1.5x at most: far fewer pixels, same look in motion.
+if(phone){const d=Math.min(devicePixelRatio||1,1.5);try{Object.defineProperty(window,'devicePixelRatio',{get:()=>d})}catch(e){}}
+const full=()=>{if(!phone)return;const e=document.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;
+  Promise.resolve(r&&r.call(e,{navigationUI:'hide'})).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})};
+const turn=()=>{$('turn').style.display=phone&&innerHeight>innerWidth?'flex':'none'};addEventListener('resize',turn);turn();
+window.sotIsPhone=()=>!!window.sotPhone;window.sotSetLang=l=>{try{localStorage.sotLang=l}catch(e){}};window.sotArg=k=>new URLSearchParams(location.search).get(k)||'';window.sotLanguage=()=>navigator.language||'';
+// Sound on phones. A browser keeps sound off until the END of a touch (iPhone ignores the start of it), and it can be cut again by a call or by
+// leaving the tab: every touch wakes it. An iPhone also silences web pages when its side switch is on silent, unless the page says it is playing media.
+const wake=(()=>{const list=[],apple=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+  for(const k of['AudioContext','webkitAudioContext']){const A=window[k];if(A)window[k]=class extends A{constructor(...o){super(...o);list.push(this)}}}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  let quiet=null;const media=()=>{if(!apple)return;if(!quiet){const n=8000,v=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+      w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+      for(let i=0;i<n;i++)v.setUint8(44+i,128);let b='';for(const x of new Uint8Array(v.buffer))b+=String.fromCharCode(x);quiet=document.createElement('audio');quiet.setAttribute('playsinline','');quiet.loop=true;quiet.src='data:audio/wav;base64,'+btoa(b)}
+    if(quiet.paused)quiet.play().catch(()=>{})};
+  const go=()=>{media();for(const c of list)if(c.state!=='running'&&c.state!=='closed')c.resume().catch(()=>{})};
+  for(const e of['touchend','pointerup','click','keydown'])window.addEventListener(e,go,{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(quiet)quiet.pause();list.forEach(c=>c.state==='running'&&c.suspend().catch(()=>{}))}else go()});
+  window.sotSound=()=>list.map(c=>c.state).join();return go})();
+let started=false;const start=()=>{wake();if(started)return;started=true;full();$('load').style.opacity=0;setTimeout(()=>{$('load').style.display='none'},700);$('canvas').focus();window.sotStarted=true};
+window.sotReady=()=>{$('bar').style.width='100%';say(phone?T('المس عشان تبدأ','Tap to begin'):T('اضغط عشان تبدأ','Click to begin'));$('go').textContent=T('ابدأ','Start');$('go').style.display='inline-block';$('go').focus();$('go').onclick=start;
+  if(phone)$('load').onclick=start};
+const ready=window.sotReady;window.sotReady=()=>{let n=0;const f=()=>{if(++n<8)requestAnimationFrame(f);else ready()};requestAnimationFrame(f)};      // the first frames build what is left
+addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+if(!ok)fail(T('هذا المتصفح ما يدعم اللعبة. افتحها في Chrome أو Safari محدّث.','This browser cannot run the game. Open it in an up-to-date Chrome or Safari.'));
+else{
+  $('canvas').addEventListener('webglcontextlost',()=>fail(T('ذاكرة الجهاز ما كفّت. سكّر الصفحات الثانية وأعد فتح اللعبة.','The device ran out of graphics memory. Close other tabs and reopen the game.')));
+  const engine=new Engine(CONFIG),begin=engine.start;
+  engine.start=function(...a){return Promise.race([warm,new Promise(r=>setTimeout(r,45000))]).then(()=>begin.apply(engine,a))};
+  engine.startGame({onProgress:(n,t)=>{if(t>0){const p=Math.min(1,n/t);$('bar').style.width=p*85+'%';
+      say(p<1?T('جاري التحميل ','Loading ')+Math.round(n/1e6)+' / '+Math.round(t/1e6)+' MB':T('نجهّز صور… ثواني وتبدأ','Building Sur… a few seconds'))}}})
+  .catch(e=>{console.error(e);fail(T('ما قدرت اللعبة تشتغل على هذا الجهاز. جرّب متصفح ثاني أو كمبيوتر.','The game could not start on this device. Try another browser or a computer.'))});
+}
+</script>
+</body>
+</html>
+
